@@ -70,7 +70,8 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npx --no-install puppeteer browsers install chrome
           node --input-type=module -e "import p from 'puppeteer'; import fs from 'node:fs'; const bin=await p.executablePath(); fs.accessSync(bin,fs.constants.X_OK); console.log('Verified browser:',bin)"
-          command -v ffmpeg && command -v ffprobe
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          command -v ffprobe
       - name: Unit tests
         if: steps.claim.outputs.claimed == 'true'
         run: |
